@@ -32,6 +32,8 @@ import dev.tvsopen.ui.MoreScreen
 import dev.tvsopen.ui.ScanScreen
 import dev.tvsopen.ui.theme.TVSRideTheme
 import dev.tvsopen.ui.theme.ThemePrefs
+import dev.tvsopen.ui.theme.ThemeMode
+import dev.tvsopen.ui.theme.NtorqPalette
 import org.junit.Rule
 import org.junit.rules.RuleChain
 
@@ -48,7 +50,12 @@ abstract class ScreenCaptureBase {
         // wall-clock timestamp. Empty is the only log state that is stable.
         Log.clear()
         composeRule.setContent {
-            TVSRideTheme(ThemePrefs.mode, isSystemInDarkTheme(), dynamicColor = false) {
+            TVSRideTheme(
+                mode = if (isSystemInDarkTheme()) ThemeMode.DARK else ThemeMode.LIGHT,
+                darkTheme = isSystemInDarkTheme(),
+                palette = NtorqPalette.CLASSIC_BLUE,
+                dynamicColor = false,
+            ) {
                 Scaffold { padding ->
                     Box(Modifier.padding(padding)) { content() }
                 }

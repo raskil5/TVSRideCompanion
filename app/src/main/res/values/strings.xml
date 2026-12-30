@@ -6,6 +6,7 @@
   on the wire.
 -->
 <resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">RASKIL RIDE</string>
 
     <!-- Section headers -->
     <string name="more_title">More</string>

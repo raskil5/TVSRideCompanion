@@ -29,11 +29,11 @@ object ThemePrefs {
     private const val KEY_PALETTE = "theme_palette"
 
     /** Observable so the appearance card and app root recompose on change. */
-    var mode by mutableStateOf(ThemeMode.AUTO)
+    var mode by mutableStateOf(ThemeMode.DARK)
         private set
 
     /** Observable Ntorq colourway accent palette. */
-    var palette by mutableStateOf(NtorqPalette.CLASSIC_BLUE)
+    var palette by mutableStateOf(NtorqPalette.RASKIL_ORANGE)
         private set
 
     @Volatile
@@ -47,9 +47,9 @@ object ThemePrefs {
             val prefs = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             val rawMode = prefs.getString(KEY_MODE, null)
             val rawPalette = prefs.getString(KEY_PALETTE, null)
-            mode = ThemeMode.entries.firstOrNull { it.name == rawMode } ?: ThemeMode.AUTO
+            mode = ThemeMode.entries.firstOrNull { it.name == rawMode } ?: ThemeMode.DARK
             palette = NtorqPalette.entries.firstOrNull { it.name == rawPalette }
-                ?: NtorqPalette.CLASSIC_BLUE
+                ?: NtorqPalette.RASKIL_ORANGE
             loaded = true
         }
     }

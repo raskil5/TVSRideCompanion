@@ -61,6 +61,7 @@ enum class NtorqPalette(
     val releaseYear: Int,
 ) {
     // App defaults
+    RASKIL_ORANGE("RASKIL Orange", NtorqEdition.DEFAULT, 0xFFFF6A00, 0xFFFFA12B, 2026),
     CLASSIC_BLUE("Classic Blue", NtorqEdition.DEFAULT, 0xFF0052FF, 0xFF3B82F6, 2024),
     WALLPAPER("Wallpaper", NtorqEdition.DEFAULT, 0xFF0052FF, 0xFF75546F, 2026),
 
