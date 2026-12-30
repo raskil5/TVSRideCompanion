@@ -405,3 +405,5 @@ jobs:
             ${{ env.APK }}
             release/SHA256SUMS
           fail_on_unmatched_files: true
+
+# CI re-trigger after enabling Actions on the fork.
