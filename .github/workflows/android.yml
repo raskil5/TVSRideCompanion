@@ -114,15 +114,22 @@ jobs:
           done
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Preserve generated files and any build outputs before rebasing.
+          BEFORE_STASH=$(git rev-parse -q --verify refs/stash || true)
+          git stash push --include-untracked -m "temporary Roborazzi baseline output"
+          AFTER_STASH=$(git rev-parse -q --verify refs/stash || true)
+          git fetch origin "${GITHUB_REF_NAME}"
+          git rebase "origin/${GITHUB_REF_NAME}"
+          if [ -n "$AFTER_STASH" ] && [ "$AFTER_STASH" != "$BEFORE_STASH" ]; then
+            git stash pop
+          fi
           git add -- app/src/test/screenshots/dev.tvsopen.ui.screenshot.TallScreensScreenshotTest.moreFullDark.png app/src/test/screenshots/dev.tvsopen.ui.screenshot.TallScreensScreenshotTest.moreFullLight.png
           if git diff --cached --quiet; then
             echo "Screenshot baselines already current."
           else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git commit -m "test: refresh full More screen screenshot baselines"
-            # Other commits may land while the screenshots are rendering.
-            # Rebase the generated images onto the latest branch before pushing.
-            git fetch origin "${GITHUB_REF_NAME}"
-            git rebase "origin/${GITHUB_REF_NAME}"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
 
