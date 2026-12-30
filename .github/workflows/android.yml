@@ -119,6 +119,10 @@ jobs:
             echo "Screenshot baselines already current."
           else
             git commit -m "test: refresh full More screen screenshot baselines"
+            # Other commits may land while the screenshots are rendering.
+            # Rebase the generated images onto the latest branch before pushing.
+            git fetch origin "${GITHUB_REF_NAME}"
+            git rebase "origin/${GITHUB_REF_NAME}"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
 
