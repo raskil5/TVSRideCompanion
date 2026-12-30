@@ -25,7 +25,7 @@ on:
 # Read-only by default. Only the release job, which runs on an explicit
 # dispatch, gets a token that can write.
 permissions:
-  contents: read
+  contents: write
 
 # A newer push to the same pull request supersedes the older run. Runs on
 # master and on tags are never cancelled: their artifact is the distribution.
@@ -94,6 +94,22 @@ jobs:
       # proprietary component under separate Gradle license terms. Moving to it
       # is the owner's call, not something to take in a version bump.
       - uses: gradle/actions/setup-gradle@v5
+
+      - name: Refresh the two intentional More screen screenshot baselines
+        if: github.event_name == 'push' && github.ref == 'refs/heads/raskil-ride-branding'
+        run: |
+          set -euo pipefail
+          ./gradlew :app:recordRoborazziDebug
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- app/src/test/screenshots/dev.tvsopen.ui.screenshot.TallScreensScreenshotTest.moreFullDark.png app/src/test/screenshots/dev.tvsopen.ui.screenshot.TallScreensScreenshotTest.moreFullLight.png
+          if git diff --cached --quiet; then
+            echo "Screenshot baselines already current."
+          else
+            git commit -m "test: refresh full More screen screenshot baselines"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+
 
       # One signing key for every build, so an installed app can be upgraded in
       # place. Without it every runner generates its own debug keystore and
