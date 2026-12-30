@@ -1,6 +1,4 @@
-// `pluginManagement.repositories` is separate from dependency repositories and is
-// NOT inherited from `dependencyResolutionManagement`. Without this block Gradle
-// only searches the plugin portal, and the Android plugin fails to resolve.
+// Plugin repositories are independent from dependency repositories.
 pluginManagement {
     repositories {
         google {
@@ -10,14 +8,7 @@ pluginManagement {
                 includeGroupByRegex("androidx.*")
             }
         }
-        // Google-hosted Maven Central mirror avoids transient 429 responses
-        // from repo.maven.apache.org in GitHub-hosted CI runners.
-        maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2") }
-        // Google-hosted Maven Central mirror avoids transient 429 responses
-        // from repo.maven.apache.org in GitHub-hosted CI runners.
-        maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2") }
-        // Google-hosted Maven Central mirror avoids transient 429 responses
-        // from repo.maven.apache.org in GitHub-hosted CI runners.
+        // Google-hosted Maven Central mirror reduces pressure on repo.maven.apache.org in CI.
         maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2") }
         mavenCentral()
         gradlePluginPortal()
@@ -28,6 +19,8 @@ dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.PREFER_SETTINGS)
     repositories {
         google()
+        // Google-hosted Maven Central mirror reduces pressure on repo.maven.apache.org in CI.
+        maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2") }
         mavenCentral()
     }
 }
