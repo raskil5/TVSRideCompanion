@@ -42,7 +42,7 @@ import androidx.core.view.WindowCompat
  */
 val ConnectedGreen = Color(0xFF05B169)
 
-private val DefaultLightScheme = buildExpressiveColorScheme(NtorqPalette.CLASSIC_BLUE, SurfaceStyle.LIGHT)
+private val DefaultLightScheme = buildExpressiveColorScheme(NtorqPalette.RASKIL_ORANGE, SurfaceStyle.LIGHT)
 private val DefaultLightTiles = buildExpressiveTilePalette(DefaultLightScheme)
 
 val LocalTilePalette = staticCompositionLocalOf { DefaultLightTiles }

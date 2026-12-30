@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Start-up window colour: surfaceContainer of FallbackLightColors. -->
-    <color name="window_canvas">#EFEDF4</color>
+    <!-- Start-up window colour: RASKIL dark canvas, before Compose applies its theme. -->
+    <color name="window_canvas">#101217</color>
 </resources>

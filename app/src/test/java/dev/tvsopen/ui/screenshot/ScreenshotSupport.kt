@@ -84,6 +84,8 @@ class SkipFirstRunPermissions : TestRule {
                     .edit()
                     .putBoolean("first_run_complete", true)
                     .putBoolean("intro_seen", true)
+                    .putString("theme_mode", "AUTO")
+                    .putString("theme_palette", "CLASSIC_BLUE")
                     .commit()
                 base.evaluate()
             }
