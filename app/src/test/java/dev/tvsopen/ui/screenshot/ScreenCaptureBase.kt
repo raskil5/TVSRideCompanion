@@ -31,8 +31,8 @@ import dev.tvsopen.ui.IntroScreen
 import dev.tvsopen.ui.MoreScreen
 import dev.tvsopen.ui.ScanScreen
 import dev.tvsopen.ui.theme.TVSRideTheme
-import dev.tvsopen.ui.theme.ThemeMode
 import dev.tvsopen.ui.theme.NtorqPalette
+import dev.tvsopen.ui.theme.ThemeMode
 import org.junit.Rule
 import org.junit.rules.RuleChain
 

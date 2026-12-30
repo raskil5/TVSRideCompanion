@@ -28,7 +28,7 @@ enum class NtorqEdition(val label: String) {
 
 /**
  * Complete catalog of TVS Ntorq colour combinations (2018–2026) plus the
- * app's neutral Classic Blue default and the Material You [WALLPAPER]
+ * app's RASKIL Orange brand default and the Material You [WALLPAPER]
  * option, whose seed hues below are only its swatch and pre-Android-12
  * fallback; on Android 12+ its colours come from the rider's wallpaper.
  *

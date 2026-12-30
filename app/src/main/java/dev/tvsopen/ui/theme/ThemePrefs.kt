@@ -17,7 +17,7 @@ enum class ThemeMode(val label: String) {
  * Persisted appearance preferences (surface brightness [mode] and Ntorq
  * colourway [palette]).
  *
- * Defaults to [ThemeMode.AUTO] with [NtorqPalette.CLASSIC_BLUE].
+ * Defaults to [ThemeMode.DARK] with [NtorqPalette.RASKIL_ORANGE].
  *
  * A process-scoped singleton rather than a ViewModel for the same reason as
  * `Session`: the activity is the only writer, but Compose needs observable
